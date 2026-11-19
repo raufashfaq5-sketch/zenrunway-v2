@@ -146,9 +146,7 @@ SMTP_USER=resend
 # FX Market Rate API Endpoint
 NEXT_PUBLIC_FX_API_URL=https://api.exchangerate-api.com/v4/latest/USD
 
-# Cryptographic Authentication Secret
-AUTH_SECRET=a8f9c1e3b2d4567890abcdef1234567890abcdef1234567890abcdef12345678
-```
+
 
 4. **Launch Local Development Server**:
 ```bash
