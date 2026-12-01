@@ -37,6 +37,7 @@ async function handleCronJob(req: NextRequest) {
         dueDate: { lt: todayStr },
         clientEmail: { not: null },
       },
+      include: { user: { select: { email: true } } },
     });
 
     const overdueInvoices = (dbRecords as typeof dbRecords)

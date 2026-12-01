@@ -1,9 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { TransactionItem } from "@/app/page";
+import { TransactionItem } from "@/types/financial";
 import { sanitizeInput } from "@/lib/sanitizer";
+import { AUTH_COOKIE_NAME, verifyJwtToken } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
+    const token = req.cookies.get(AUTH_COOKIE_NAME)?.value;
+    const payload = token ? verifyJwtToken(token) : null;
+    if (!payload?.userId) {
+      return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    }
+
     const body = await req.json();
     const {
       transactions,
